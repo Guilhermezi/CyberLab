@@ -18,9 +18,34 @@ def cifra_de_cesar(texto: str, deslocamento: int) -> str:
 
     return "".join(resultado)                                                 #Junta todos os caracteres separados da lista em uma única string e devolve esse texto final como resposta da função 
 
+# Segunda parte agora com interface tkinter
+import tkinter as tk
 
-texto_usuario = input("Digite uma mensagem: ")
-chave = int(input("Digite o deslocamento (ex: 3): "))
+janela = tk.Tk()  # Cria a janela principal
+janela.title("Cifra de César")  # Título da janela
+janela.geometry("400x250")  # Largura x altura em pixels
 
-mensagem_cifrada = cifra_de_cesar(texto_usuario, chave)
-print("Resultado:", mensagem_cifrada)
+tk.Label(janela, text="Mensagem:").pack(pady=(15, 0))  # Texto fixo; pady = espaço (15 acima, 0 abaixo)
+campo_texto = tk.Entry(janela, width=40)  # Cria o campo de digitação (largura em caracteres)
+campo_texto.pack()  # Coloca o campo na janela
+
+tk.Label(janela, text="Deslocamento:").pack(pady=(10, 0))
+campo_chave = tk.Entry(janela, width=10)
+campo_chave.pack()
+
+def ao_cifrar():
+    texto = campo_texto.get()  # Lê o que foi digitado
+    try:
+        chave = int(campo_chave.get())  # Converte para número inteiro
+    except ValueError:  # Se não for um número, avisa e para
+        resultado_label.config(text="O deslocamento precisa ser um número inteiro.")
+        return
+
+    resultado_label.config(text=cifra_de_cesar(texto, chave))  # Mostra o resultado no label já existente
+
+tk.Button(janela, text="Cifrar", command=ao_cifrar).pack(pady=15)  # O clique chama ao_cifrar
+
+resultado_label = tk.Label(janela, text="", wraplength=360)  # Label vazio que receberá o resultado
+resultado_label.pack()
+
+janela.mainloop()  # Mantém a janela aberta, esperando cliques e digitação
